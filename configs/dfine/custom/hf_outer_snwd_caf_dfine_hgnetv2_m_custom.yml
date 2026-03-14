@@ -1,0 +1,13 @@
+__include__: [
+  './hf_outer_snwd_dfine_hgnetv2_m_custom.yml',
+]
+
+output_dir: ./output/hf_outer_snwd_caf_dfine_hgnetv2_m_custom
+
+HFHybridEncoder:
+  # CAF-lite on the finest top-down fusion (e.g. stride 16 -> 8).
+  caf_enable_levels: [0]
+  caf_full_levels: []
+  caf_sampling_mode: nearest
+  caf_offset_scale: 0.25
+  caf_attention_reduction: 4
