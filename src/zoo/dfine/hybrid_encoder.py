@@ -510,9 +510,9 @@ class HybridEncoder(nn.Module):
                 )
                 # CSPLayer(hidden_dim * 2, hidden_dim, round(3 * depth_mult), act=act, expansion=expansion, bottletype=VGGBlock)
             )
-        self.caf_blocks = nn.ModuleList(
-            [
-                CAF(
+        self.caf_blocks = nn.ModuleDict(
+            {
+                str(level): CAF(
                     hidden_dim,
                     act=act,
                     use_offset=level in self.caf_full_levels,
@@ -521,8 +521,8 @@ class HybridEncoder(nn.Module):
                     attention_reduction=caf_attention_reduction,
                     debug_shapes=caf_debug_shapes,
                 )
-                for level in range(len(in_channels) - 1)
-            ]
+                for level in sorted(self.caf_enable_levels)
+            }
         )
 
         # bottom-up pan
@@ -633,7 +633,7 @@ class HybridEncoder(nn.Module):
 
     def _fuse_top_down_features(self, feat_high, feat_low, stage_low_level):
         if stage_low_level in self.caf_enable_levels:
-            return self.caf_blocks[stage_low_level](feat_high, feat_low)
+            return self.caf_blocks[str(stage_low_level)](feat_high, feat_low)
         upsample_feat = F.interpolate(feat_high, size=feat_low.shape[-2:], mode="nearest")
         return torch.concat([upsample_feat, feat_low], dim=1)
 
