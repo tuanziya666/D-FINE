@@ -1,0 +1,13 @@
+__include__: [
+  './hf_dfine_hgnetv2_m_custom.yml',
+]
+
+output_dir: ./output/hf_caf_full_dfine_hgnetv2_m_custom
+
+HFHybridEncoder:
+  # Keep CAF focused on the highest-resolution top-down fusion and turn on offset upsampling.
+  caf_enable_levels: [0]
+  caf_full_levels: [0]
+  caf_sampling_mode: grid
+  caf_offset_scale: 0.25
+  caf_attention_reduction: 4

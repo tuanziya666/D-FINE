@@ -1,0 +1,21 @@
+__include__: [
+  './hf_dfine_hgnetv2_m_custom.yml',
+]
+
+output_dir: ./output/hf_outer_snwd_dfine_hgnetv2_m_custom
+
+DFINECriterion:
+  weight_dict: {loss_vfl: 1, loss_bbox: 5, loss_giou: 2, loss_fgl: 0.15, loss_ddf: 1.5, loss_outer_snwd: 0.3}
+  losses: ['vfl', 'boxes', 'local', 'outer']
+  outer_snwd_version: approx_v1
+  outer_snwd_nwd_constant: 12.8
+  outer_snwd_shape_weight: 1.0
+  outer_snwd_nwd_weight: 1.0
+  outer_snwd_ar_weight: 0.25
+  outer_snwd_outer_weight: 0.5
+  outer_snwd_aux_ratio: 1.5
+  outer_snwd_only_small: True
+  outer_snwd_tiny_thr_px2: 1024
+  outer_snwd_tiny_power: 0.5
+  outer_snwd_tiny_max_weight: 5.0
+  outer_snwd_include_pre: True

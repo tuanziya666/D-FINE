@@ -1,0 +1,7 @@
+output/
+analysis/
+weight/
+*.pyc
+wandb/
+*.pth
+*.onnx

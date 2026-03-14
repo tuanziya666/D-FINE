@@ -1,0 +1,106 @@
+task: detection
+
+model: DFINE
+criterion: DFINECriterion
+postprocessor: DFINEPostProcessor
+
+use_focal_loss: True
+eval_spatial_size: [640, 640] # h w
+
+DFINE:
+  backbone: HGNetv2
+  encoder: HFHybridEncoder
+  decoder: DFINETransformer
+
+HGNetv2:
+  pretrained: True
+  local_model_dir: weight/hgnetv2/
+
+HFHybridEncoder:
+  in_channels: [512, 1024, 2048]
+  feat_strides: [8, 16, 32]
+  out_indices: [0, 1, 2]
+
+  # intra
+  hidden_dim: 256
+  use_encoder_idx: [2]
+  num_encoder_layers: 1
+  nhead: 8
+  dim_feedforward: 1024
+  dropout: 0.
+  enc_act: 'gelu'
+
+  # cross
+  expansion: 1.0
+  depth_mult: 1
+  act: 'silu'
+
+  # high-frequency cue injection
+  hf_enable: True
+  hf_from_idx: [0]
+  hf_to_idx: 2
+  hf_compress_ratio: 0.25
+  hf_fuse: add
+  hf_use_gate: True
+  hf_debug_shapes: False
+
+  # CAF top-down fusion
+  # Levels are indexed by the target low-resolution branch in top-down order:
+  # [0] means the finest fusion, e.g. stride 16 -> 8 when using 3 output levels.
+  caf_enable_levels: []
+  caf_full_levels: []
+  caf_sampling_mode: nearest
+  caf_offset_scale: 0.25
+  caf_attention_reduction: 4
+  caf_debug_shapes: False
+
+DFINEPostProcessor:
+  num_top_queries: 300
+
+DFINETransformer:
+  feat_channels: [256, 256, 256]
+  feat_strides: [8, 16, 32]
+  hidden_dim: 256
+  num_levels: 3
+
+  num_layers: 6
+  eval_idx: -1
+  num_queries: 300
+
+  num_denoising: 100
+  label_noise_ratio: 0.5
+  box_noise_scale: 1.0
+
+  reg_max: 32
+  reg_scale: 4
+  layer_scale: 1
+
+  num_points: [3, 6, 3]
+  cross_attn_method: default
+  query_select_method: default
+
+
+DFINECriterion:
+  weight_dict: {loss_vfl: 1, loss_bbox: 5, loss_giou: 2, loss_fgl: 0.15, loss_ddf: 1.5}
+  losses: ['vfl', 'boxes', 'local']
+  alpha: 0.75
+  gamma: 2.0
+  reg_max: 32
+  outer_snwd_version: approx_v1
+  outer_snwd_nwd_constant: 12.8
+  outer_snwd_shape_weight: 1.0
+  outer_snwd_nwd_weight: 1.0
+  outer_snwd_ar_weight: 0.25
+  outer_snwd_outer_weight: 0.5
+  outer_snwd_aux_ratio: 1.5
+  outer_snwd_only_small: True
+  outer_snwd_tiny_thr_px2: 1024
+  outer_snwd_tiny_power: 0.5
+  outer_snwd_tiny_max_weight: 5.0
+  outer_snwd_include_pre: True
+
+  matcher:
+    type: HungarianMatcher
+    weight_dict: {cost_class: 2, cost_bbox: 5, cost_giou: 2}
+    alpha: 0.25
+    gamma: 2.0
