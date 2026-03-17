@@ -1,0 +1,16 @@
+__include__: [
+  './dfine_hgnetv2_m_custom.yml',
+]
+
+output_dir: ./output/dfine_hgnetv2_m_custom_mine_v2
+
+HybridEncoder:
+  fusion_attention: dynamic_mca
+  attention_reduction: 8
+
+DFINECriterion:
+  losses: ['vfl', 'boxes', 'local', 'nwd']
+  use_area_weighted_nwd: True
+  nwd_constant: 0.1
+  nwd_area_gamma: 0.5
+  weight_dict: {loss_vfl: 1, loss_bbox: 5, loss_giou: 2, loss_fgl: 0.15, loss_ddf: 1.5, loss_nwd: 0.5}

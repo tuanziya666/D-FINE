@@ -1,0 +1,12 @@
+__include__: [
+  './soe_fusion_dfine_hgnetv2_m_custom.yml',
+]
+
+output_dir: ./output/soe_reweight_dfine_hgnetv2_m_custom
+
+
+DFINECriterion:
+  small_cls_reweight: True
+  small_cls_reweight_thr_px2: 1024.0
+  small_cls_reweight_gamma: 0.5
+  small_cls_reweight_max_scale: 2.0

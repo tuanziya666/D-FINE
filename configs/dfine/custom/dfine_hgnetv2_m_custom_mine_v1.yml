@@ -1,0 +1,11 @@
+__include__: [
+  './dfine_hgnetv2_m_custom.yml',
+]
+
+output_dir: ./output/dfine_hgnetv2_m_custom_mine_v1
+
+# Mine scenario innovation from D-FINE design:
+# class-agnostic query selection improves robustness under class imbalance,
+# heavy occlusion and domain shift.
+DFINETransformer:
+  query_select_method: agnostic

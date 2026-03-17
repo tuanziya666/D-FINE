@@ -1,0 +1,39 @@
+__include__: [
+  './dfine_hgnetv2.yml',
+]
+
+
+DFINE:
+  encoder: SOEHybridEncoder
+
+
+SOEHybridEncoder:
+  in_channels: [512, 1024, 2048]
+  feat_strides: [8, 16, 32]
+
+  hidden_dim: 256
+  use_encoder_idx: [2]
+  num_encoder_layers: 1
+  nhead: 8
+  dim_feedforward: 1024
+  dropout: 0.
+  enc_act: 'gelu'
+
+  expansion: 1.0
+  depth_mult: 1
+  act: 'silu'
+
+  soe_enable: True
+  soe_enhance_indices: [0, 1]
+  soe_use_multiscale: True
+  soe_use_cross_scale_fusion: False
+  soe_use_attention: False
+  soe_attention_reduction: 8
+  soe_residual_scale: 0.5
+
+
+DFINECriterion:
+  small_cls_reweight: False
+  small_cls_reweight_thr_px2: 1024.0
+  small_cls_reweight_gamma: 0.5
+  small_cls_reweight_max_scale: 2.0

@@ -1,0 +1,9 @@
+__include__: [
+  './soe_dfine_hgnetv2_m_custom.yml',
+]
+
+output_dir: ./output/soe_fusion_dfine_hgnetv2_m_custom
+
+
+SOEHybridEncoder:
+  soe_use_cross_scale_fusion: True
